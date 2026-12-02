@@ -183,6 +183,14 @@ export default function useFieldEngine(): WebFieldEngineProps {
         }
     }
 
+    const resetValue = (): void => {
+        for (const [name, value] of Object.entries(nameValueStore.current)) {
+            setFieldValue(name, undefined, true, true);
+        }
+        nameValueStore.current = {}
+        reload()
+    }
+
     const reload = () => {
         setVersion(version => version + 1)
     }
@@ -216,6 +224,7 @@ export default function useFieldEngine(): WebFieldEngineProps {
         setSelectOptionCache,
         getSelectOptionCache,
         removeValue,
+        resetValue,
     }
 
 }
