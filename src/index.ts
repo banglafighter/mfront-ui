@@ -41,6 +41,7 @@ import { DateTimeField } from "./ui/date-time-field"
 import { Accordion } from "./ui/accordion"
 import { Item, ItemAction, ItemBody, ItemMedia, ItemSubTitle, ItemTitle } from "./ui/item"
 import { RadioButtonField } from "./ui/radio-button-field"
+import { Camera } from "./ui/camera"
 
 export * from "./common/ui-virtual-ref"
 
@@ -128,5 +129,6 @@ export {
     Pagination,
 
     Calendar,
-    DateTimeField
+    DateTimeField,
+    Camera,
 }

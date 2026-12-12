@@ -3,7 +3,8 @@ import {
     WebAccordionProps,
     WebBadgeProps,
     WebButtonGroupProps,
-    WebButtonProps, WebCalendarProps, WebCardActionProps, WebCardBodyProps, WebCardFooterProps, WebCardHeaderProps,
+    WebButtonProps, WebCalendarProps,
+    WebCameraProps, WebCardActionProps, WebCardBodyProps, WebCardFooterProps, WebCardHeaderProps,
     WebCardProps, WebCardSubTitleProps, WebCardTitleProps, WebCheckFieldProps,
     WebDateTimeFieldProps, WebDialogBodyProps, WebDialogFooterProps,
     WebDialogGeneratorProps,
@@ -92,4 +93,5 @@ export interface UIComponentSpec {
 
     Calendar: UIComponent<WebCalendarProps>
     DateTimeField: UIComponent<WebDateTimeFieldProps>
+    Camera: UIComponent<WebCameraProps>
 }
