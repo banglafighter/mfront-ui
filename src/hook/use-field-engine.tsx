@@ -203,6 +203,10 @@ export default function useFieldEngine(): WebFieldEngineProps {
         return selectOptionsCache.current[name] || []
     }
 
+    const focusField = (name: string, options?: FocusOptions): void => {
+        refs.current.get(name)?.focus(options)
+    }
+
     return {
         registerFields,
         fieldSpecList,
@@ -225,6 +229,7 @@ export default function useFieldEngine(): WebFieldEngineProps {
         getSelectOptionCache,
         removeValue,
         resetValue,
+        focusField
     }
 
 }
