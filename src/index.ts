@@ -1,2 +1,7 @@
 export { PageSlot, type PageSlotProps } from "./layout/page-slot.ts"
 export { lazy as loadPage } from "mfront-runtime"
+export { usePageTitle } from "./layout/use-page-title.ts"
+export type { UIComponentSpec } from "./provider/ui-component-spec.ts"
+export type { UIActionSpec } from "./provider/ui-action-spec.ts"
+export type { UIAdapterData } from "./provider/ui-adapter-data.ts"
+export { useUI, useUIComponent, useUIAction } from "./provider/use-ui.ts"
