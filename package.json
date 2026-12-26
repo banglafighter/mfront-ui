@@ -23,7 +23,16 @@
     "test": "node --test",
     "prepack": "pnpm build"
   },
+  "dependencies": {
+    "mfront-runtime": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
   "devDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "mfront-config": "workspace:*",
     "typescript": "catalog:",
     "@types/react": "catalog:",
