@@ -1,11 +1,11 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { renderToStaticMarkup } from "react-dom/server"
-import { createElement, MAdapter, MFrontAdapterProvider, registerAdapter } from "mfront"
+import { createElement, DefaultAdapter, MFrontAdapterProvider, registerAdapter } from "mfront"
 import { useUI, useUIAction, useUIComponent } from "mfront-ui"
 
 function provide(data, child) {
-    class Adapter extends MAdapter {
+    class Adapter extends DefaultAdapter {
         setUIAdapter() {
             return data
         }

@@ -1,4 +1,4 @@
-import { MAdapter, type UIComponent } from "mfront"
+import { DefaultAdapter, type UIComponent } from "mfront"
 import { useUI, useUIAction, useUIComponent, type UIAdapterData } from "mfront-ui"
 
 declare module "mfront-ui" {
@@ -12,7 +12,7 @@ declare module "mfront-ui" {
     }
 }
 
-class TestAdapter extends MAdapter<UIAdapterData> {
+class TestAdapter extends DefaultAdapter<UIAdapterData> {
     override setUIAdapter(): UIAdapterData {
         return { component: { TestLabel: props => props.text } }
     }

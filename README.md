@@ -2,14 +2,14 @@
 
 ## Optional UI adapter
 
-Use `MFront.boot()` with the default `MAdapter` for a page that uses native HTML.
+Use `MFront.boot()` with the default `DefaultAdapter` for a page that uses native HTML.
 No UI kit is required. The hooks below read the nearest MFront adapter provider.
 
 Declare custom component props and action signatures in the application. Register
 only the implementations the application uses.
 
 ```ts
-import { MAdapter } from "mfront"
+import { DefaultAdapter } from "mfront"
 import StatusLabel from "./status-label"
 import type { UIAdapterData } from "mfront-ui"
 
@@ -23,7 +23,7 @@ declare module "mfront-ui" {
     }
 }
 
-class AppAdapter extends MAdapter<UIAdapterData> {
+class AppAdapter extends DefaultAdapter<UIAdapterData> {
     override setUIAdapter(): UIAdapterData {
         return {
             component: { StatusLabel },
