@@ -1,8 +1,12 @@
-import { MFrontException, useMFrontAdapter, type UIComponent } from "mfront"
+import { MFrontException, useAppContext, useMFrontAdapter, type UIComponent } from "mfront"
 import { useMemo } from "mfront-runtime"
 import type { UIAdapterData } from "./ui-adapter-data.ts"
 import type { UIComponentSpec } from "./ui-component-spec.ts"
 import type { UIActionSpec } from "./ui-action-spec.ts"
+
+declare module "mfront" {
+    interface AppUIActions extends UIActionSpec {}
+}
 
 function isRegistry(value: unknown): value is Record<string, unknown> {
     return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -20,7 +24,11 @@ function resolveUI(data: unknown): Required<UIAdapterData> {
 
 export function useUI(): Required<UIAdapterData> {
     const { uiAdapterData } = useMFrontAdapter()
-    return useMemo(() => resolveUI(uiAdapterData), [uiAdapterData])
+    const actions = useAppContext(state => state.uiAction)
+    return useMemo(() => {
+        const ui = resolveUI(uiAdapterData)
+        return { component: ui.component, action: actions ?? ui.action }
+    }, [uiAdapterData, actions])
 }
 
 function isImplementation(value: unknown, kind: string) {

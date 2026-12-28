@@ -18,6 +18,16 @@ function render(data, probe) {
     return renderToStaticMarkup(provide(data, createElement(probe)))
 }
 
+test("action updates from services reach UI hooks and preserve other actions", () => {
+    class Adapter extends DefaultAdapter {
+        setUIAdapter() { return { action: { label: () => "old", count: () => 2 } } }
+    }
+    const adapter = registerAdapter({ adapter: new Adapter() })
+    adapter.context.get().setUiAction({ label: () => "new" })
+    const probe = () => useUIAction("label")() + useUIAction("count")()
+    assert.equal(renderToStaticMarkup(createElement(MFrontAdapterProvider, { adapter }, createElement(probe))), "new2")
+})
+
 test("a regular app needs no UI implementation", () => {
     assert.equal(render(undefined, () => {
         assert.deepEqual(useUI(), { component: {}, action: {} })

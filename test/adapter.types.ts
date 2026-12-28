@@ -1,4 +1,4 @@
-import { DefaultAdapter, type UIComponent } from "mfront"
+import { DefaultAdapter, useAppContext, type UIComponent } from "mfront"
 import { useUI, useUIAction, useUIComponent, type UIAdapterData } from "mfront-ui"
 
 declare module "mfront-ui" {
@@ -19,6 +19,11 @@ class TestAdapter extends DefaultAdapter<UIAdapterData> {
 }
 
 function checkTypes() {
+    const context = useAppContext.get()
+    context.setUiAction({ testNotify: message => message.length })
+    const count: number | undefined = context.uiAction?.testNotify?.("Saved")
+    // @ts-expect-error Service actions must obey the same contract as UI hooks.
+    context.setUiAction({ testNotify: () => false })
     const label: UIComponent<{ text: string }> = useUIComponent("TestLabel")
     const notify = useUIAction("testNotify")
     const result: number = notify("Saved")
