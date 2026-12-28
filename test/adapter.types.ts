@@ -1,4 +1,4 @@
-import { DefaultAdapter, useAppContext, type UIComponent } from "mfront"
+import { DefaultAdapter, MAdapter, useAppContext, type UIComponent } from "mfront"
 import { useUI, useUIAction, useUIComponent, type UIAdapterData } from "mfront-ui"
 
 declare module "mfront-ui" {
@@ -12,7 +12,12 @@ declare module "mfront-ui" {
     }
 }
 
-class TestAdapter extends DefaultAdapter<UIAdapterData> {
+abstract class InvalidAdapter extends MAdapter {
+    // @ts-expect-error The default adapter must respect the registered action signature.
+    override setUIAdapter() { return { action: { testNotify: () => false } } }
+}
+
+class TestAdapter extends DefaultAdapter {
     override setUIAdapter(): UIAdapterData {
         return { component: { TestLabel: props => props.text } }
     }
