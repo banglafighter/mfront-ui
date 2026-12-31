@@ -6,6 +6,8 @@ export type ItemPerPageOptionsData = Record<string, string | boolean | number> &
     value: number
 }
 
+export const itemPerPageDefaultOptions: ItemPerPageOptionsData[] = [25, 50, 100, 500].map(value => ({ label: value, value: value }))
+
 export type WebPaginationProps = MUIDefaultProps & {
     totalPage: number
     currentPage: number

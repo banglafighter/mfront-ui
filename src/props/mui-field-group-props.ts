@@ -8,12 +8,12 @@ export type FieldGroupItemType = "text" | "node"
 export type WebFieldGroupItemProps = MUIDefaultProps & {
     itemType: FieldGroupItemType
     content: UINode
-} & UIComponentProps<"div">
+} & Omit<UIComponentProps<"div">, "content">
 
 export type WebFieldGroupProps = {
     groupType?: FieldGroupType
-    startOrTopItems?: Array<unknown>
-    endOrBottomItems?: Array<unknown>
+    startOrTopItems?: Array<WebFieldGroupItemProps>
+    endOrBottomItems?: Array<WebFieldGroupItemProps>
     startOrTopItemClassName?: string
     endOrButtonItemClassName?: string
     startItems?: Array<WebFieldGroupItemProps>

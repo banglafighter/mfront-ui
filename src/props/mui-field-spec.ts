@@ -26,24 +26,148 @@ export type WebFieldAllTypeProps =
     | WebCheckFieldProps
     | WebFieldBreak
 
-export interface WebFieldSpec {
-    getSpecList(): WebFieldAllTypeProps[]
-    text(spec: WebFieldGroupProps): WebFieldSpec
-    email(spec: WebFieldGroupProps): WebFieldSpec
-    time(spec: WebFieldGroupProps): WebFieldSpec
-    password(spec: WebFieldGroupProps): WebFieldSpec
-    textarea(spec: WebFieldGroupProps): WebFieldSpec
-    select(spec: WebSelectFieldProps): WebFieldSpec
-    number(spec: WebInputNumberFieldProps): WebFieldSpec
-    file(spec: WebFileFieldProps): WebFieldSpec
-    date(spec: WebDateTimeFieldProps): WebFieldSpec
-    checkbox(spec: WebCheckFieldProps): WebFieldSpec
-    radioButton(spec: WebRadioButtonFieldProps): WebFieldSpec
-    switch(spec: WebCheckFieldProps): WebFieldSpec
-    fieldBreak(spec: WebFieldBreak): WebFieldSpec
-    updateSpec(spec: WebDefaultInputFieldPropsBase): void
-    updateDefaultValue(name: string, value: FieldValueType): void
-    getSpec<T>(name: string): T | undefined
-    setSelectOptions(name: string, options: Record<string, string | boolean | number>[]): void
-    setSelectOptionsByOptionKey(keyValues: Record<string, Record<string, string | boolean | number>[]>): void
+export class WebFieldSpec {
+    private allSpec: Map<string, WebFieldAllTypeProps> = new Map<string, WebDefaultInputFieldPropsBase>()
+    private selectNameAndOptionKey: Map<string, string> = new Map<string, string>()
+
+    public getSpecList(): WebFieldAllTypeProps [] {
+        return Array.from(this.allSpec.values())
+    }
+
+    public text(spec: WebFieldGroupProps): WebFieldSpec {
+        spec.specType = "text"
+        spec.groupType = "text"
+        spec.type = "text"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public email(spec: WebFieldGroupProps): WebFieldSpec {
+        spec.specType = "text"
+        spec.groupType = "text"
+        spec.type = "email"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public time(spec: WebFieldGroupProps): WebFieldSpec {
+        spec.specType = "text"
+        spec.groupType = "text"
+        spec.type = "time"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public password(spec: WebFieldGroupProps): WebFieldSpec {
+        spec.specType = "password"
+        spec.groupType = "text"
+        spec.type = "password"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public textarea(spec: WebFieldGroupProps): WebFieldSpec {
+        spec.specType = "textarea"
+        spec.groupType = "textarea"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public select(spec: WebSelectFieldProps): WebFieldSpec {
+        spec.specType = "select"
+        if (spec.optionKey) {
+            this.selectNameAndOptionKey.set(spec.name, spec.optionKey)
+        }
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public number(spec: WebInputNumberFieldProps): WebFieldSpec {
+        spec.specType = "text"
+        spec.type = "number"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public file(spec: WebFileFieldProps): WebFieldSpec {
+        spec.specType = "file"
+        spec.type = "file"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public date(spec: WebDateTimeFieldProps): WebFieldSpec {
+        spec.specType = "date"
+        spec.type = "text"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public checkbox(spec: WebCheckFieldProps): WebFieldSpec {
+        spec.specType = "checkbox"
+        spec.type = "checkbox"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public radioButton(spec: WebRadioButtonFieldProps): WebFieldSpec {
+        spec.specType = "radioButton"
+        spec.type = "text"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public switch(spec: WebCheckFieldProps): WebFieldSpec {
+        spec.specType = "checkbox"
+        spec.type = "switch"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public fieldBreak(spec: WebFieldBreak): WebFieldSpec {
+        spec.specType = "break"
+        this.allSpec.set(spec.name, spec)
+        return this
+    }
+
+    public updateSpec(spec: WebDefaultInputFieldPropsBase) {
+        if (spec && this.allSpec.has(spec.name)) {
+            const oldSpec = this.allSpec.get(spec.name)!
+            const newSpec = {...oldSpec, ...spec}
+            this.allSpec.set(spec.name, newSpec)
+        }
+    }
+
+    public updateDefaultValue(name: string, value: FieldValueType) {
+        const spec = this.allSpec.get(name)
+        if (!spec) {
+            return
+        } else {
+            this.allSpec.set(name, {...spec, defaultValue: value})
+        }
+    }
+
+    public getSpec<T>(name: string): T | undefined {
+        return this.allSpec.get(name) as T | undefined
+    }
+
+    public setSelectOptions(name: string, options: Record<string, string | boolean | number>[]) {
+        const spec: WebSelectFieldProps | undefined = this.getSpec<WebSelectFieldProps>(name)
+        if (spec && "options" in spec) {
+            spec.options = options
+            this.updateSpec(spec)
+        }
+    }
+
+    public setSelectOptionsByOptionKey(keyValues: Record<string, Record<string, string | boolean | number>[]>) {
+        if (!keyValues) {
+            return
+        }
+        for (const [selectName, optionKey] of this.selectNameAndOptionKey.entries()) {
+            if (Object.hasOwn(keyValues, optionKey)) {
+                this.setSelectOptions(selectName, keyValues[optionKey])
+            }
+        }
+    }
+
 }
