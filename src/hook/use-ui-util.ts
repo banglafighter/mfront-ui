@@ -4,13 +4,35 @@ import { getUIState } from "../provider/ui-state.ts"
 export type ResponsiveView = "mobile" | "tablet" | "desktop"
 
 interface UIUtilActions {
+    isNativeMobile(): boolean
+    isNativeTablet(): boolean
     isMobile: boolean
     isTablet: boolean
     isDesktop: boolean
     view: ResponsiveView
 }
 
+function getDeviceType(): ResponsiveView {
+    if (typeof navigator === "undefined") {
+        return "desktop"
+    }
+
+    const {userAgent, maxTouchPoints} = navigator
+    if (/iPad|Tablet|Kindle|Silk\//i.test(userAgent) || (/Macintosh/i.test(userAgent) && maxTouchPoints > 1)) {
+        return "tablet"
+    }
+    if (/iPhone|iPod|Windows Phone|Android.*Mobile/i.test(userAgent)) {
+        return "mobile"
+    }
+    if (/Android/i.test(userAgent)) {
+        return "tablet"
+    }
+
+    return "desktop"
+}
+
 export default function useUIUtil(): UIUtilActions {
+    const device = getDeviceType()
     const {config} = getUIState()
 
     const mobileBreakpoint = config.mobileBreakpoint ?? 768
@@ -43,6 +65,8 @@ export default function useUIUtil(): UIUtilActions {
     }, [mobileBreakpoint, desktopBreakpoint])
 
     return {
+        isNativeMobile: () => device === "mobile",
+        isNativeTablet: () => device === "tablet",
         isMobile: view === "mobile",
         isTablet: view === "tablet",
         isDesktop: view === "desktop",
